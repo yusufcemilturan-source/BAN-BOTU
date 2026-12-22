@@ -47,6 +47,11 @@ async def otomatik_denetle(message):
 async def on_ready():
     print(f'Giriş yapıldı:  {bot.user.name}')
 
+@bot.event
+async def on_member_join(member):
+    kanal = member.guild.system_channel
+    if kanal:
+        await kanal.send(f"{member.mention} tam banlamalık 😄")
 
 @bot.event
 async def on_message(message):
@@ -90,4 +95,4 @@ async def ban_error(ctx, error):
         await ctx.send("Kullanıcı bulunamadı!")
 
 
-bot.run("token")
+bot.run(token)
